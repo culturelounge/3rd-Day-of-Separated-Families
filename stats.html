@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>조회수 통계</title>
+  <style>
+    body { display: grid; place-items: center; height: 100vh; margin: 0; font-family: system-ui, sans-serif; background: #f0f2f5; color: #1c1e21; }
+    .container { text-align: center; padding: 40px; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    h1 { margin-top: 0; font-size: 24px; }
+    #view-count { font-size: 48px; font-weight: bold; color: #1877f2; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>총 조회수</h1>
+    <div id="view-count">...불러오는 중...</div>
+  </div>
+  <script>
+    function getViewCount() {
+      const namespace = '3rd-day-separated-families';
+      const key = 'pageviews';
+      fetch(`https://api.countapi.xyz/get/${namespace}/${key}`)
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById('view-count').innerText = data.value.toLocaleString();
+        })
+        .catch(error => {
+          document.getElementById('view-count').innerText = '오류';
+        });
+    }
+    getViewCount();
+  </script>
+</body>
+</html>
