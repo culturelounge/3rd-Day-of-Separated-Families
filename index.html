@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>웹툰 뷰어</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #000000;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f14;
+        --text: #e7edf6;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+    .image-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .image-container img {
+      max-width: 100%;
+      width: 100%;
+      display: block;
+    }
+    .placeholder {
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 16px;
+      color: #888;
+    }
+    @media (min-width: 768px) {
+      .image-container img {
+        max-width: 720px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="image-container" class="image-container">
+    <!-- 이미지는 스크립트에 의해 여기에 동적으로 추가됩니다. -->
+  </main>
+
+  <script>
+    const imageContainer = document.getElementById('image-container');
+    
+    // 이미지 파일 목록 - 실제로는 이 부분을 동적으로 생성해야 합니다.
+    // 예를 들어, 빌드 스크립트가 `images` 폴더를 읽어서 이 배열을 자동으로 생성할 수 있습니다.
+    const imageFiles = [
+         'images/001.png',
+         'images/002.png',
+         'images/003.png',
+         'images/004.png',
+      // ... 여기에 이미지 파일 경로가 추가됩니다.
+    ];
+
+    function loadImages() {
+      if (imageFiles.length > 0) {
+        imageContainer.innerHTML = ''; // placeholder 제거
+        imageFiles.forEach(filePath => {
+          const img = document.createElement('img');
+          img.src = filePath;
+          imageContainer.appendChild(img);
+        });
+      } else {
+        imageContainer.innerHTML = `
+          <div class="placeholder">
+            <p>표시할 이미지가 없습니다.<br>프로젝트의 'images' 폴더에 이미지 파일을 추가해주세요.</p>
+          </div>
+        `;
+      }
+    }
+
+    // 페이지 로드 시 이미지 불러오기
+    loadImages();
+  </script>
+</body>
+</html>
